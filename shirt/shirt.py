@@ -1,4 +1,4 @@
-from PIL import Image
+from PIL import Image, ImageOps
 import sys
 
 def main():
@@ -26,11 +26,12 @@ def add_shirt(input_file, output_file):
         before_img = Image.open(input_file)
 
         shirt_size = shirt.size # 600, 600
-        resized_img = before_img.resize(shirt_size)
-        new_image = resized_img.copy()
+        new_image = ImageOps.fit(before_img,shirt_size)
+        # resized_img = before_img.resize(shirt_size)
+        #
         new_image.paste(shirt, shirt)
         new_image.save(output_file)
-        
+
     except FileNotFoundError:
         sys.exit("Input does not exist")
 
