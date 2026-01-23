@@ -27,8 +27,7 @@ def add_shirt(input_file, output_file):
 
         shirt_size = shirt.size # 600, 600
         new_image = ImageOps.fit(before_img,shirt_size)
-        # resized_img = before_img.resize(shirt_size)
-        #
+ 
         new_image.paste(shirt, shirt)
         new_image.save(output_file)
 
